@@ -1,0 +1,4 @@
+[
+  "tests/test_data.py::test_risk_score_matches_the_specified_formula",
+  "tests/test_data.py::test_versions_ranges_shift_and_splits"
+]

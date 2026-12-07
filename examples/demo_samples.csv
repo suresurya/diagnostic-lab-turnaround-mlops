@@ -1,0 +1,3 @@
+record_id,pending_samples,test_complexity,analyzer_availability,staff_on_duty,reagent_stock,promised_turnaround,recent_downtime,urgent_batch
+D-HIGH,168,9.2,45,3,18,40,75,1
+D-LOW,6,2.0,97,11,92,210,4,0

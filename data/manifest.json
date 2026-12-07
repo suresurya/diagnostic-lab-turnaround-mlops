@@ -1,0 +1,32 @@
+{
+  "generator": "numpy.random.default_rng",
+  "split_seed": 21,
+  "versions": {
+    "v1": {
+      "rows": 800,
+      "seed": 42,
+      "sha256": "ae52f2bb08d188aee358a4cac62a00278e00f9e1aa08b79d6c189e367ef5ec32",
+      "positive_labels": 339,
+      "positive_rate": 0.42375,
+      "splits": {
+        "train": 480,
+        "val": 160,
+        "test": 160
+      }
+    },
+    "v2": {
+      "rows": 400,
+      "seed": 43,
+      "sha256": "5f570aaf478f99c9fa757647382d4fd468d546f421c57e70990b3d6b01fb0dad",
+      "positive_labels": 247,
+      "positive_rate": 0.6175,
+      "splits": {
+        "train": 240,
+        "val": 80,
+        "test": 80
+      }
+    }
+  },
+  "label_rule": "deadline_missed = 1 when risk_score + N(0, 0.09^2) >= 0.53",
+  "v2_condition": "Seasonal surge: pending load U(0.25, 1), analyzer availability U(0, 0.75), staff U(0, 0.75), recent downtime U(0.25, 1). Other normalized inputs stay U(0, 1); urgent_batch stays Bernoulli(0.5)."
+}
