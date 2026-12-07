@@ -31,8 +31,19 @@ def validate_record(record) -> None:
     availability = _as_float(record, "analyzer_availability")
     if pending < 0:
         raise InputError("pending_samples cannot be negative")
-    if availability > 100:
-        raise InputError("analyzer_availability cannot exceed 100")
+    if availability < 0 or availability > 100:
+        raise InputError("analyzer_availability must be between 0 and 100")
+    reagent = _as_float(record, "reagent_stock")
+    if reagent < 0 or reagent > 100:
+        raise InputError("reagent_stock must be between 0 and 100")
+    if _as_float(record, "staff_on_duty") < 0:
+        raise InputError("staff_on_duty cannot be negative")
+    if _as_float(record, "promised_turnaround") <= 0:
+        raise InputError("promised_turnaround must be positive")
+    if _as_float(record, "recent_downtime") < 0:
+        raise InputError("recent_downtime cannot be negative")
+    if _as_float(record, "test_complexity") <= 0:
+        raise InputError("test_complexity must be positive")
     urgent = _as_float(record, "urgent_batch")
     if urgent not in (0.0, 1.0):
         raise InputError("urgent_batch must be 0 or 1")

@@ -43,6 +43,8 @@ def health():
         selection = read_json(SELECTION_PATH)
         payload["model"] = selection.get("selected_model")
         payload["feature_set"] = selection.get("feature_set")
+        payload["registered_model"] = selection.get("registered_model")
+        payload["registered_version"] = selection.get("registered_version")
     return payload
 
 

@@ -1,0 +1,69 @@
+{
+  "description": "Physical inputs are mapped with the training transformer. The target, latent noise, and full label equation are excluded.",
+  "features": {
+    "pending_norm": "Pending samples divided by the 180-sample operating range.",
+    "complexity_norm": "Test complexity index mapped from [1, 10] onto [0, 1].",
+    "availability_norm": "Analyzer availability mapped from [40, 100] percent onto [0, 1].",
+    "staff_norm": "Staff on duty mapped from [2, 12] onto [0, 1].",
+    "reagent_norm": "Reagent stock mapped from [10, 100] percent onto [0, 1].",
+    "turnaround_norm": "Promised turnaround mapped from [30, 240] minutes onto [0, 1].",
+    "downtime_norm": "Recent downtime divided by the 90-minute operating range.",
+    "urgent_batch": "Urgent batch flag, unchanged from the source column.",
+    "samples_per_staff": "Pending samples divided by staff on duty.",
+    "downtime_to_promise": "Recent downtime divided by the promised turnaround.",
+    "queue_when_analyzers_down": "Normalized queue multiplied by analyzer unavailability.",
+    "complexity_per_minute": "Test complexity index divided by the promised turnaround.",
+    "staff_availability": "Product of normalized staffing and normalized analyzer availability."
+  },
+  "feature_sets": {
+    "base": [
+      "pending_norm",
+      "complexity_norm",
+      "availability_norm",
+      "staff_norm",
+      "reagent_norm",
+      "turnaround_norm",
+      "downtime_norm",
+      "urgent_batch"
+    ],
+    "ratios": [
+      "pending_norm",
+      "complexity_norm",
+      "availability_norm",
+      "staff_norm",
+      "reagent_norm",
+      "turnaround_norm",
+      "downtime_norm",
+      "urgent_batch",
+      "samples_per_staff",
+      "downtime_to_promise"
+    ],
+    "queue": [
+      "pending_norm",
+      "complexity_norm",
+      "availability_norm",
+      "staff_norm",
+      "reagent_norm",
+      "turnaround_norm",
+      "downtime_norm",
+      "urgent_batch",
+      "queue_when_analyzers_down",
+      "samples_per_staff"
+    ],
+    "full": [
+      "pending_norm",
+      "complexity_norm",
+      "availability_norm",
+      "staff_norm",
+      "reagent_norm",
+      "turnaround_norm",
+      "downtime_norm",
+      "urgent_batch",
+      "samples_per_staff",
+      "downtime_to_promise",
+      "queue_when_analyzers_down",
+      "complexity_per_minute",
+      "staff_availability"
+    ]
+  }
+}

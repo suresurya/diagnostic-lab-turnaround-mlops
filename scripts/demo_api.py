@@ -30,6 +30,7 @@ LOW_RISK = {
     "urgent_batch": 0,
 }
 INVALID = {**LOW_RISK, "pending_samples": -5}
+INVALID_AVAILABILITY = {**LOW_RISK, "analyzer_availability": 105}
 
 
 def _record(response: httpx.Response, request):
@@ -46,6 +47,7 @@ def main() -> None:
         valid_high = client.post("/predict", json=HIGH_RISK)
         valid_low = client.post("/predict", json=LOW_RISK)
         invalid = client.post("/predict", json=INVALID)
+        invalid_availability = client.post("/predict", json=INVALID_AVAILABILITY)
     payload = {
         "client": "httpx",
         "base_url": BASE_URL,
@@ -53,14 +55,15 @@ def main() -> None:
         "valid_prediction_1": _record(valid_high, HIGH_RISK),
         "valid_prediction_2": _record(valid_low, LOW_RISK),
         "invalid_prediction": _record(invalid, INVALID),
+        "invalid_availability_prediction": _record(invalid_availability, INVALID_AVAILABILITY),
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(json.dumps(payload, indent=2))
     if health.status_code != 200 or valid_high.status_code != 200 or valid_low.status_code != 200:
         raise SystemExit("Expected health and both valid predictions to return HTTP 200")
-    if invalid.status_code != 422:
-        raise SystemExit("Expected the negative sample count to return HTTP 422")
+    if invalid.status_code != 422 or invalid_availability.status_code != 422:
+        raise SystemExit("Expected invalid requests to return HTTP 422")
     if valid_high.json()["result"] != "Deadline at Risk":
         raise SystemExit("High-pressure sample was not classed as Deadline at Risk")
     if valid_low.json()["result"] != "On Schedule":

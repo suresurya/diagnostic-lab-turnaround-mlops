@@ -14,6 +14,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassif
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
+    confusion_matrix,
     f1_score,
     precision_score,
     recall_score,
@@ -54,7 +55,13 @@ from src.features import (
     derived_count,
 )
 from src.modeling import ThresholdClassifier
-from src.plots import plot_class_balance, plot_drift, plot_feature_comparison, plot_model_comparison
+from src.plots import (
+    plot_architecture,
+    plot_class_balance,
+    plot_drift,
+    plot_feature_comparison,
+    plot_model_comparison,
+)
 from src.utils import read_json, write_json
 
 try:
@@ -136,6 +143,8 @@ def _threshold_pipeline(feature_set: str, estimator, threshold: float) -> Pipeli
 
 
 def _score(y_true, y_pred) -> dict:
+    matrix = confusion_matrix(y_true, y_pred, labels=[0, 1])
+    tn, fp, fn, tp = (int(x) for x in matrix.ravel())
     return {
         "f1_macro": float(f1_score(y_true, y_pred, average="macro", zero_division=0)),
         "precision_macro": float(precision_score(y_true, y_pred, average="macro", zero_division=0)),
@@ -143,6 +152,11 @@ def _score(y_true, y_pred) -> dict:
         "accuracy": float(accuracy_score(y_true, y_pred)),
         "precision_positive": float(precision_score(y_true, y_pred, pos_label=1, zero_division=0)),
         "recall_positive": float(recall_score(y_true, y_pred, pos_label=1, zero_division=0)),
+        "tn": tn,
+        "fp": fp,
+        "fn": fn,
+        "tp": tp,
+        "confusion_matrix": matrix.tolist(),
     }
 
 
@@ -279,6 +293,11 @@ def _validation_row(name: str, pipeline, info: dict, feature_set: str, validatio
         "val_precision_macro": pooled["precision_macro"],
         "val_recall_macro": pooled["recall_macro"],
         "val_accuracy": pooled["accuracy"],
+        "val_tn": pooled["tn"],
+        "val_fp": pooled["fp"],
+        "val_fn": pooled["fn"],
+        "val_tp": pooled["tp"],
+        "val_confusion_matrix": pooled["confusion_matrix"],
         "params": info["params"],
     }
     for version in ("v1", "v2"):
@@ -426,6 +445,7 @@ def train_and_select() -> dict:
     )
     plot_feature_comparison(feature_table, FIGURES_DIR / "feature_comparison.png")
     plot_model_comparison(comparison, FIGURES_DIR / "model_comparison.png")
+    plot_architecture(FIGURES_DIR / "architecture.png")
     drift = _drift_table()
     drift.to_csv(REPORTS_DIR / "drift_train.csv", index=False)
     plot_drift(drift, FIGURES_DIR / "drift_shift.png")
@@ -484,6 +504,10 @@ def train_and_select() -> dict:
                     "val_precision_macro": float(row["val_precision_macro"]),
                     "val_recall_macro": float(row["val_recall_macro"]),
                     "val_accuracy": float(row["val_accuracy"]),
+                    "val_tn": int(row["val_tn"]),
+                    "val_fp": int(row["val_fp"]),
+                    "val_fn": int(row["val_fn"]),
+                    "val_tp": int(row["val_tp"]),
                     "val_f1_v1": float(row["val_f1_v1"]),
                     "val_f1_v2": float(row["val_f1_v2"]),
                 }

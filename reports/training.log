@@ -1,0 +1,12 @@
+Feature store written to D:\MLOPS\feature_store\lab_tat_features.csv (1200 rows)
+Training rows=720 validation rows=240 train positive rate=0.487
+Feature comparison:
+feature_set  n_features  n_derived  cv_f1_macro_mean  cv_f1_macro_std  selected
+      queue          10          2          0.813622         0.035808      True
+     ratios          10          2          0.809495         0.030995     False
+       base           8          0          0.808119         0.031851     False
+       full          13          5          0.808089         0.029695     False
+Selected feature set: queue
+Tuning logistic_regression
+logistic_regression threshold=0.50 cv_f1=0.8164 val_f1=0.7915
+Tuning random_forest

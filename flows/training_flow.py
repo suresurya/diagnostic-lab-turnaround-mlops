@@ -1,7 +1,15 @@
 """Prefect flow for data preparation, training, selection, and locked-test evaluation."""
 
 import os
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+PREFECT_HOME = ROOT / ".prefect"
+PREFECT_HOME.mkdir(parents=True, exist_ok=True)
+
+os.environ.setdefault("PREFECT_HOME", str(PREFECT_HOME))
+os.environ.setdefault("PREFECT_SERVER_ANALYTICS_ENABLED", "false")
+os.environ.setdefault("DO_NOT_TRACK", "1")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
